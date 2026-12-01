@@ -1,0 +1,121 @@
+# unoSwitchKit 最终用户许可协议（Source Available）
+
+**版本：1.0 | 生效日期：2026-12-01 | 适用项目：unoSwitchKit 及后续版本**
+
+---
+
+## 中文版本（以本版本为准）
+
+### 1. 许可授予
+
+unoSwitchKit（以下简称"本软件"）的著作权人 **SamjoeYang**（以下简称"许可人"）授予您（以下简称"用户"）一项全球范围内、非排他性、不可转让、可撤销的免费许可，允许您：
+
+1. 下载、安装、构建和运行本软件，用于个人学习、研究和非商业用途
+2. 阅读、学习仓库中公开的源代码
+3. 分发本软件未经修改的原始源码或安装包，前提是：
+   - 分发行为不收取任何费用，经许可人书面同意的除外
+   - 内容保持完整，不含任何修改、捆绑或附加内容
+   - 随附本协议的完整副本
+
+本软件为免费工具，允许个人与非商业用途免费使用。软件内「登录后解锁」的专业功能属于许可人提供的增值服务，不因本协议的免费许可而自动获得。
+
+### 2. 限制条款
+
+除本协议明确授予的权利外，所有权利均由许可人保留。**未经许可人事先书面同意，用户不得：**
+
+1. 修改、改编、翻译本软件，或基于本软件创作衍生作品
+2. 以任何形式公开或私下再发布本软件的修改版本
+3. 将本软件用于任何商业用途，或集成、嵌入任何商业产品与服务
+4. 出租、租赁、出借、分许可或以其他方式转让本协议项下权利
+5. 移除、修改或遮盖本软件中的任何版权、商标或所有权声明
+6. 对源代码进行反向工程（在适用法律明确允许的范围内除外）
+
+**本仓库源码公开仅供学习与评估。公开源码不构成对复制、修改、再分发或商业使用权利的授予。**
+
+### 3. 商业授权
+
+如需将本软件用于商业用途、获取源码修改权、定制开发或技术支持，须与许可人另行签订书面商业许可协议。联系方式见项目主页。
+
+### 4. 开源组件声明
+
+本软件依赖的第三方开源组件受其各自许可证约束，完整列表及许可证信息以项目依赖清单（`package.json`、`Cargo.toml`、`requirements.txt` 等）为准。本协议不改变任何第三方组件的许可条款。
+
+### 5. 知识产权
+
+本软件及其所有副本的全部所有权、所有权权益和知识产权（包括但不限于源代码、目标代码、用户界面设计、名称、标志和品牌）均为许可人独占财产。本协议不向用户转让任何所有权。
+
+### 6. 免责声明
+
+本软件按"现状"提供，不附带任何形式的明示或默示保证，包括但不限于适销性、特定用途适用性及非侵权性保证。在任何情况下，许可人均不对因使用或无法使用本软件而产生的任何直接、间接、附带、特殊、惩戒性或后果性损害赔偿承担责任，即使已被告知此类损害的可能性。
+
+### 7. 隐私与数据
+
+本软件按项目 README 中描述的方式处理数据。用户使用第三方服务产生的数据安全问题，由用户自行承担。
+
+### 8. 终止
+
+本协议在终止前持续有效。如果用户违反本协议任何条款，本许可自动终止。终止后，用户必须停止使用并销毁本软件的所有副本。
+
+### 9. 管辖法律
+
+本协议适用中华人民共和国法律。因本协议产生的争议，双方应友好协商解决；协商不成的，任何一方均可向许可人所在地有管辖权的人民法院提起诉讼。
+
+### 10. 更新
+
+许可人保留随时修改本协议条款的权利。重大变更将通过项目公告或仓库更新告知。继续使用本软件即表示接受修改后的条款。
+
+---
+
+## English Version (for reference; the Chinese version shall prevail)
+
+### 1. License Grant
+
+The copyright holder of unoSwitchKit, **SamjoeYang** ("Licensor"), grants you ("User") a worldwide, non-exclusive, non-transferable, revocable, royalty-free license to:
+
+1. Download, install, build, and run the Software for personal learning, research, and non-commercial purposes
+2. Read and study the source code published in this repository
+3. Distribute unmodified copies of the Software, provided that no fee is charged, the content remains intact, and a complete copy of this Agreement accompanies the distribution
+
+### 2. Restrictions
+
+All rights not expressly granted herein are reserved by Licensor. **Without prior written consent, you may NOT:**
+
+1. Modify, adapt, translate, or create derivative works of the Software
+2. Redistribute modified versions of the Software, publicly or privately
+3. Use the Software for any commercial purpose, or integrate it into any commercial product or service
+4. Rent, lease, lend, sublicense, or otherwise transfer rights under this Agreement
+5. Remove, modify, or obscure any copyright, trademark, or proprietary notices
+
+**Source code is published for learning and evaluation only. Publication does not grant rights to copy, modify, redistribute, or use commercially.**
+
+### 3. Commercial License
+
+Commercial use, source modification rights, custom development, or technical support require a separate written commercial license from the Licensor.
+
+### 4. Third-Party Components
+
+Third-party open source dependencies are governed by their respective licenses. See the project dependency manifests for details.
+
+### 5. Intellectual Property
+
+All title, ownership rights, and intellectual property rights in and to the Software are the exclusive property of Licensor. No ownership is transferred under this Agreement.
+
+### 6. Disclaimer of Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR ANY CLAIM OR DAMAGES ARISING FROM THE USE OF OR INABILITY TO USE THE SOFTWARE.
+
+### 7. Termination
+
+This Agreement is effective until terminated. Your rights terminate automatically if you fail to comply with any term. Upon termination, you must destroy all copies of the Software.
+
+### 8. Governing Law
+
+This Agreement shall be governed by the laws of the People's Republic of China.
+
+### 9. Updates
+
+Licensor reserves the right to modify these terms at any time. Continued use of the Software constitutes acceptance of modified terms.
+
+---
+
+**© 2026 SamjoeYang. All rights reserved.**
