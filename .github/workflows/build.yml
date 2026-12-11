@@ -23,8 +23,9 @@ env:
   # OTA 总开关：secrets 不能用于 if 表达式，故先在 env 里求值，步骤 if 再读 env.OTA_ENABLED
   OTA_ENABLED: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
   # —— 在线更新（OTA）开关：仅当配置了私钥时才启用，否则整条 OTA 链路自动跳过 ——
-  # 端点指向 GitHub Release 里的 latest.json，随每次构建发布的最新版自动更新
-  SWITCHKIT_UPDATE_ENDPOINTS: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' && format('https://github.com/{0}/releases/latest/download/latest.json', github.repository) || '' }}
+  # 端点指向 GitHub Release 里的 latest.json，随每次构建发布的最新版自动更新。
+  # 优先走 GitHub 加速代理 https://ghp.0net.in/，失败（非 2xx）自动回退直连原链。
+  SWITCHKIT_UPDATE_ENDPOINTS: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' && format('https://ghp.0net.in/https://github.com/{0}/releases/latest/download/latest.json,https://github.com/{0}/releases/latest/download/latest-direct.json', github.repository) || '' }}
   TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
   TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
   # 苹果签名/公证密钥（APPLE_*）不在顶层 env 声明：空串会被 Tauri 误判为「需签名」
@@ -107,6 +108,8 @@ jobs:
 
       # 启用 OTA 时，把 createUpdaterArtifacts + endpoints 注入 tauri.conf.json
       # （公钥 pubkey 已入库，无需改动；endpoints 仅在本次构建生效，最后还原）
+      # endpoints 顺序 = 代理优先、直连兜底：Tauri updater 仅在某个端点返回非 2xx 时才尝试下一个，
+      # 因此代理不可用时会自动切到直连原链，无需用户干预。
       - name: 注入 OTA 配置
         if: env.OTA_ENABLED == 'true'
         run: |
@@ -115,10 +118,17 @@ jobs:
           p = "src-tauri/tauri.conf.json"
           d = json.load(open(p))
           d.setdefault("bundle", {})["createUpdaterArtifacts"] = True
-          d.setdefault("plugins", {}).setdefault("updater", {})["endpoints"] = \
-              ["https://github.com/${{ github.repository }}/releases/latest/download/latest.json"]
+          repo = "${{ github.repository }}"
+          # 两个端点各自携带一份 manifest：
+          #   latest.json       → 资产 URL 走加速代理
+          #   latest-direct.json → 资产 URL 走 GitHub 直连
+          # Tauri updater 仅在端点返回非 2xx 时才尝试下一个，所以代理整体不可用时
+          # 会自动切到直连 manifest，连资产下载地址一起切过去，实现端到端兜底。
+          proxied = "https://ghp.0net.in/https://github.com/" + repo + "/releases/latest/download/latest.json"
+          direct = "https://github.com/" + repo + "/releases/latest/download/latest-direct.json"
+          d.setdefault("plugins", {}).setdefault("updater", {})["endpoints"] = [proxied, direct]
           json.dump(d, open(p, "w"), indent=2, ensure_ascii=False)
-          print("OTA 注入完成：createUpdaterArtifacts=true，endpoints 指向 releases/latest/download/latest.json")
+          print("OTA 注入完成：createUpdaterArtifacts=true，endpoints = 代理 manifest + 直连 manifest")
           PY
 
       # 将私钥 secret 写成文件、以「路径」模式传给 Tauri。
@@ -242,13 +252,16 @@ jobs:
           PUB_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           BASE="https://github.com/${{ github.repository }}/releases/download/v$VERSION"
           mkdir -p release
-          # 读取每个架构的 .sig 内容、整理成 Tauri v2 静态 manifest，并准备好发布资产
+          # 读取每个架构的 .sig 内容、整理成 Tauri v2 静态 manifest，并准备好发布资产。
+          # 生成两份 manifest：latest.json 的资产 URL 走加速代理（默认路径），
+          # latest-direct.json 的资产 URL 走 GitHub 直连（代理整体不可用时的兜底路径）。
           python3 - "$VERSION" "$PUB_DATE" "$BASE" <<'PY'
           import json, os, re, shutil, sys
           ver, pub_date, base = sys.argv[1], sys.argv[2], sys.argv[3]
+          proxy_base = "https://ghp.0net.in/" + base
           triple = {"x86_64": "x86_64-apple-darwin", "aarch64": "aarch64-apple-darwin"}
           staging = "release"
-          platforms = {}
+          platforms, platforms_direct = {}, {}
           for arch, t in triple.items():
               gz = f"src-tauri/target/{t}/release/bundle/macos/SwitchKit.app.tar.gz"
               sig = gz + ".sig"
@@ -258,11 +271,13 @@ jobs:
               asset = f"SwitchKit_{ver}_{arch}.app.tar.gz"
               shutil.copy(gz, os.path.join(staging, asset))
               shutil.copy(sig, os.path.join(staging, asset + ".sig"))
-              platforms[f"darwin-{arch}"] = {"signature": sig_content, "url": f"{base}/{asset}"}
-          manifest = {"version": ver, "notes": open("release_notes.md").read(), "pub_date": pub_date, "platforms": platforms}
-          with open(os.path.join(staging, "latest.json"), "w") as f:
-              json.dump(manifest, f, indent=2, ensure_ascii=False)
-          print("latest.json 已生成，平台：", list(platforms.keys()))
+              platforms[f"darwin-{arch}"] = {"signature": sig_content, "url": f"{proxy_base}/{asset}"}
+              platforms_direct[f"darwin-{arch}"] = {"signature": sig_content, "url": f"{base}/{asset}"}
+          common = {"version": ver, "notes": open("release_notes.md").read(), "pub_date": pub_date}
+          for name, plats in (("latest.json", platforms), ("latest-direct.json", platforms_direct)):
+              with open(os.path.join(staging, name), "w") as f:
+                  json.dump({**common, "platforms": plats}, f, indent=2, ensure_ascii=False)
+          print("latest.json / latest-direct.json 已生成，平台：", list(platforms.keys()))
           PY
           echo "发布目录（含 OTA）："; ls -lh release
 

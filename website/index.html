@@ -502,7 +502,7 @@
         <div class="copy">
           <button onclick="copyCmd(this)" data-i18n="copy">复制</button>
 <pre data-i18n="install.cli.code"># 1. 下载（以 universal 为例，按需替换版本号与架构）
-curl -LO https://github.com/samjoeyang/unoSwitchKit/releases/download/v0.4.16/SwitchKit-0.4.16-universal.zip
+curl -LO https://ghp.0net.in/https://github.com/samjoeyang/unoSwitchKit/releases/download/v0.4.16/SwitchKit-0.4.16-universal.zip
 
 # 2. 解压（分卷先合并：zip -s 0 X.zip --out full.zip && unzip full.zip）
 unzip SwitchKit-0.4.16-universal.zip -d /tmp/sk
@@ -553,7 +553,7 @@ rm -rf ~/Library/Application\ Support/com.switchkit.app</pre>
         <h3 data-i18n="dl.arm.t">Apple 芯片</h3>
         <p class="dl-sub" data-i18n="dl.arm.s">M1 / M2 / M3 / M4 等</p>
         <div class="dl-meta">arm64 · macOS 12.7.6+</div>
-        <a class="btn btn-ghost" href="https://github.com/samjoeyang/unoSwitchKit/releases/download/v0.4.16/SwitchKit-0.4.16-aarch64.zip" target="_blank" rel="noopener" download><span data-i18n="dl.btn">下载</span></a>
+        <a class="btn btn-ghost" href="https://ghp.0net.in/https://github.com/samjoeyang/unoSwitchKit/releases/download/v0.4.16/SwitchKit-0.4.16-aarch64.zip" target="_blank" rel="noopener" download><span data-i18n="dl.btn">下载</span></a>
       </div>
       <div class="dl-card" data-arch="x86_64">
         <div class="rec" hidden data-i18n="dl.rec">✓ 为你推荐</div>
@@ -561,7 +561,7 @@ rm -rf ~/Library/Application\ Support/com.switchkit.app</pre>
         <h3 data-i18n="dl.intel.t">Intel 芯片</h3>
         <p class="dl-sub" data-i18n="dl.intel.s">Core / Xeon 等</p>
         <div class="dl-meta">x86_64 · macOS 12.7.6+</div>
-        <a class="btn btn-ghost" href="https://github.com/samjoeyang/unoSwitchKit/releases/download/v0.4.16/SwitchKit-0.4.16-x86_64.zip" target="_blank" rel="noopener" download><span data-i18n="dl.btn">下载</span></a>
+        <a class="btn btn-ghost" href="https://ghp.0net.in/https://github.com/samjoeyang/unoSwitchKit/releases/download/v0.4.16/SwitchKit-0.4.16-x86_64.zip" target="_blank" rel="noopener" download><span data-i18n="dl.btn">下载</span></a>
       </div>
       <div class="dl-card recommend" data-arch="universal">
         <div class="rec" data-i18n="dl.rec.def">★ 推荐（默认）</div>
@@ -569,7 +569,7 @@ rm -rf ~/Library/Application\ Support/com.switchkit.app</pre>
         <h3 data-i18n="dl.uni.t">通用版</h3>
         <p class="dl-sub" data-i18n="dl.uni.s">两种芯片都支持</p>
         <div class="dl-meta">Universal · Apple &amp; Intel</div>
-        <a class="btn btn-ghost" href="https://github.com/samjoeyang/unoSwitchKit/releases/download/v0.4.16/SwitchKit-0.4.16-universal.zip" target="_blank" rel="noopener" download><span data-i18n="dl.btn">下载</span></a>
+        <a class="btn btn-ghost" href="https://ghp.0net.in/https://github.com/samjoeyang/unoSwitchKit/releases/download/v0.4.16/SwitchKit-0.4.16-universal.zip" target="_blank" rel="noopener" download><span data-i18n="dl.btn">下载</span></a>
       </div>
     </div>
     <p class="dl-tip" data-i18n-html="dl.tip">分发包为 ad-hoc 签名、未公证，首次打开会弹出安全警告，按<a href="#install">安装方式</a>中的 4 步放行即可；每次换包都要重做，并需按说明重新授权系统权限。<br>版本 v0.4.16 · 系统要求 macOS 12.7.6+</p>
@@ -717,7 +717,7 @@ rm -rf ~/Library/Application\ Support/com.switchkit.app</pre>
       'install.step.3':'<b>First launch / after each rebuild</b>. Open Applications and <b>click SwitchKit directly</b>. macOS shows a security warning — follow the 4 steps below. Since macOS 15 the right-click workaround is gone; <b>repeat on every new download and update</b>.',
       'install.note3':'There is <b>no Dock icon</b> after launch — click the SwitchKit menu-bar icon. If you still see “app is damaged”, run the command below to remove the quarantine flag:',
       'install.cli.t':'💻 Command Line (Optional)','install.cli.d':'Terminal users can download, unzip and approve entirely from the command line:',
-      'install.cli.code':'# 1. Download (universal shown; adjust version and chip as needed)\ncurl -LO https://github.com/samjoeyang/unoSwitchKit/releases/download/v0.4.16/SwitchKit-0.4.16-universal.zip\n\n# 2. Unzip (split archives: zip -s 0 X.zip --out full.zip && unzip full.zip)\nunzip SwitchKit-0.4.16-universal.zip -d /tmp/sk\nmv /tmp/sk/SwitchKit.app /Applications/\n\n# 3. Remove quarantine and open (bypass Gatekeeper)\nxattr -dr com.apple.quarantine /Applications/SwitchKit.app\nopen /Applications/SwitchKit.app',
+      'install.cli.code':'# 1. Download (universal shown; adjust version and chip as needed)\ncurl -LO https://ghp.0net.in/https://github.com/samjoeyang/unoSwitchKit/releases/download/v0.4.16/SwitchKit-0.4.16-universal.zip\n\n# 2. Unzip (split archives: zip -s 0 X.zip --out full.zip && unzip full.zip)\nunzip SwitchKit-0.4.16-universal.zip -d /tmp/sk\nmv /tmp/sk/SwitchKit.app /Applications/\n\n# 3. Remove quarantine and open (bypass Gatekeeper)\nxattr -dr com.apple.quarantine /Applications/SwitchKit.app\nopen /Applications/SwitchKit.app',
       'install.uninstall.t':'🗑 Uninstall',
       'install.shots.t':'📸 First-launch approval (4 steps)',
       'install.shot.1':'<b>① Security warning</b>. Opening shows “SwitchKit cannot be opened” — normal. Click Done.',
@@ -908,6 +908,23 @@ rm -rf ~/Library/Application\ Support/com.switchkit.app</pre>
     m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
       m.classList.remove('open');t.classList.remove('open');t.setAttribute('aria-expanded','false');
     }));
+  })();
+
+  // GitHub 资产加速代理：下载按钮先探测代理可用性，失败则回退 GitHub 直连原链。
+  // 代理支持 HEAD 且返回 CORS *；api.github.com / releases 列表页不在代理范围内，不走此逻辑。
+  (function(){
+    const PREFIX='https://ghp.0net.in/';
+    document.querySelectorAll('a[href^="'+PREFIX+'https://github.com/"]').forEach(a=>{
+      const origin=a.href.slice(PREFIX.length);
+      a.addEventListener('click',ev=>{
+        ev.preventDefault();
+        const ctrl=new AbortController();
+        const timer=setTimeout(()=>ctrl.abort(),8000);
+        fetch(a.href,{method:'HEAD',cache:'no-store',signal:ctrl.signal})
+          .then(r=>{clearTimeout(timer);window.open(r.ok||r.type==='opaque'?a.href:origin,'_blank','noopener');})
+          .catch(()=>{clearTimeout(timer);window.open(origin,'_blank','noopener');});
+      });
+    });
   })();
 </script>
 </body>
